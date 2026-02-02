@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RoomieBalance
+
+A psychologically engaging budget tracking and expense-splitting web app for you and your roommate, designed to make daily financial tracking feel rewarding rather than tedious.
+
+## Features
+
+- **Personal Budget Tracking** - Set monthly budgets per category with animated progress bars
+- **Expense Splitting** - Log shared expenses with automatic 50/50 split or custom ratios
+- **Gamification** - Daily streaks, XP system, levels, and achievements
+- **Real-time Sync** - Live balance updates when roommates add expenses
+- **Dark Glassmorphism UI** - Beautiful dark mode with frosted glass effects and neon accents
+- **PWA Support** - Installable on mobile with offline capabilities
+
+## Tech Stack
+
+- **Framework**: Next.js 14+ with TypeScript
+- **Styling**: Tailwind CSS with custom glassmorphism design
+- **Animations**: Framer Motion
+- **Database**: Supabase (PostgreSQL + Auth + Real-time)
+- **State**: Zustand for local UI state
+- **Charts**: Recharts
+- **Celebrations**: canvas-confetti
 
 ## Getting Started
 
-First, run the development server:
+### 1. Set up Supabase
+
+1. Go to [supabase.com](https://supabase.com) and create a new project
+2. Copy your Project URL and anon/public key from Settings > API
+3. Run the SQL from `supabase-setup.sql` in the Supabase SQL Editor
+
+### 2. Configure Environment
+
+Copy the example environment file:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Then edit `.env.local` with your Supabase credentials:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                    # Next.js app router pages
+│   ├── dashboard/          # Main dashboard
+│   ├── expenses/           # Expense list
+│   ├── budgets/            # Budget management
+│   ├── split/              # Split expenses view
+│   ├── profile/            # User profile & settings
+│   └── onboarding/         # New user setup
+├── components/
+│   ├── layout/             # AppShell, Header, BottomNav
+│   ├── dashboard/          # QuickStats, BalanceCard, StreakDisplay
+│   ├── budget/             # BudgetCard, SpendingChart
+│   ├── expenses/           # QuickAddBar, ExpenseList
+│   ├── split/              # SplitList, SettlementCard
+│   ├── gamification/       # XPDisplay, AchievementGrid
+│   ├── celebrations/       # ConfettiExplosion, LevelUpModal
+│   └── ui/                 # GlassCard, AnimatedButton, etc.
+├── hooks/                  # useStreak, useXP, useHaptics
+├── store/                  # Zustand store
+├── lib/                    # Utilities and Supabase clients
+├── constants/              # Categories, achievements, gamification
+└── types/                  # TypeScript interfaces
+```
 
-## Learn More
+## Psychology Principles
 
-To learn more about Next.js, take a look at the following resources:
+| Feature | Psychology Principle | Why It Works |
+|---------|---------------------|--------------|
+| Daily Streak Counter | Habit loops + Loss aversion | Fire emoji grows; creates commitment |
+| XP & Levels | Gamification | Progress bars fill, celebrations reward consistency |
+| Achievement Badges | Variable rewards + Collection | 20+ badges trigger dopamine |
+| "Money Kept" Framing | Loss aversion | Positive framing feels better |
+| Roommate Comparison | Social accountability | Gentle competition keeps both engaged |
+| Quick-Add Bar | Friction reduction | < 5 seconds to log = habit sticks |
+| Confetti Explosions | Micro-celebrations | Makes saving feel fun |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Currency
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app uses INR (₹) as the default currency. To change this, modify the `formatCurrency` function in `src/lib/formatters.ts`.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT

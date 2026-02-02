@@ -1,0 +1,21 @@
+{
+  "name": "RoomieBalance - Budget & Expense Splitting",
+  "short_name": "RoomieBalance",
+  "description": "Track your budget and split expenses with your roommate. Gamified for daily engagement.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#5eead4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["finance", "lifestyle"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}
