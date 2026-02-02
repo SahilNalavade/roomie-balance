@@ -31,7 +31,7 @@ export function BalanceCard() {
           <p className="text-sm text-text-tertiary mb-4">
             Invite your roommate to start splitting expenses
           </p>
-          <Link href="/settings/household">
+          <Link href="/onboarding">
             <AnimatedButton variant="secondary" size="sm" iconRight={<ArrowRight size={16} />}>
               Set up household
             </AnimatedButton>
